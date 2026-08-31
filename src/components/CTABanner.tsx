@@ -8,11 +8,11 @@ interface Props {
   checkItems?: string[];
 }
 
-const defaultHeading = 'Begär en kostnadsfri offert';
+const defaultHeading = 'Behöver ni kvalificerad svetskompetens eller certifieringsstöd?';
 const defaultCheckItems = [
-  'Kostnadsfritt hembesök och offert',
-  'Snabb återkoppling inom 24 timmar',
-  'ROT avdrag hanteras av oss',
+  'Licensierad industrisvetsning (TIG, MIG/MAG, MMA)',
+  'Svetsansvar & rådgivning för ISO 3834-2 och EN 1090',
+  'Snabb återkoppling och tydlig offert inom 24 timmar',
 ];
 
 export default function CTABanner({ heading = defaultHeading, checkItems = defaultCheckItems }: Props) {
@@ -68,7 +68,7 @@ export default function CTABanner({ heading = defaultHeading, checkItems = defau
       {/* Background Video */}
       <video
         ref={videoRef}
-        src="/cta-background-video.mp4"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260828_204728_7dcfad98-9991-4931-b96c-e803da06ee18.mp4"
         preload="auto"
         autoPlay
         loop
@@ -84,7 +84,7 @@ export default function CTABanner({ heading = defaultHeading, checkItems = defau
           pointerEvents: 'none',
         }}
       >
-        <source src="/cta-background-video.mp4" type="video/mp4" />
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260828_204728_7dcfad98-9991-4931-b96c-e803da06ee18.mp4" type="video/mp4" />
       </video>
 
       {/* Dark Premium Fading Overlay */}
@@ -172,7 +172,7 @@ export default function CTABanner({ heading = defaultHeading, checkItems = defau
 
               <div className="cta-btn-wrap" style={{ display: 'inline-block' }}>
                 <Button variant="primary" size="lg" href="/offert">
-                  Kom igång
+                  Begär offert
                 </Button>
               </div>
             </div>

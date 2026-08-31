@@ -10,10 +10,10 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
 
   const contacts = [
     {
-      name: 'Dannes Bygg & Entreprenad AB',
-      role: 'Daniel Larsson',
-      phone: '076-826 72 71',
-      tel: 'tel:0768267271',
+      name: 'Hedemora Svetsteknik AB',
+      role: 'Anton – Svetsansvarig & VD',
+      phone: '0225-391 80',
+      tel: 'tel:022539180',
     },
   ];
 
@@ -84,7 +84,7 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
             style={{
               width: '56px',
               height: '56px',
-              background: 'rgba(234, 88, 12, 0.12)',
+              background: 'rgba(245, 158, 11, 0.12)',
               borderRadius: '16px',
               display: 'flex',
               alignItems: 'center',
@@ -103,13 +103,12 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
               fontFamily: 'var(--font-family)',
             }}
           >
-            Ring Dannes Bygg & Entreprenad AB
+            Ring Hedemora Svetsteknik AB
           </h2>
           <p style={{ fontSize: '0.9rem', color: '#64748b', margin: 0, lineHeight: 1.5 }}>
-            Kontakta oss direkt för rådgivning, frågor och kostnadsfri kalkyl.
+            Kontakta oss direkt för teknisk rådgivning, akuta uppdrag eller offertförfrågan.
           </p>
         </div>
-
 
         {/* Contacts List */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -132,7 +131,7 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
                 e.currentTarget.style.background = '#ffffff';
                 e.currentTarget.style.borderColor = 'var(--color-primary)';
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 10px 25px rgba(234, 88, 12, 0.18)';
+                e.currentTarget.style.boxShadow = '0 10px 25px rgba(245, 158, 11, 0.18)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = '#f8fafc';
@@ -165,7 +164,7 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
                       color: '#0f172a',
                     }}
                   >
-                    {c.name}
+                    {c.role}
                   </h3>
                   <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 500 }}>
                     {c.phone}
@@ -180,7 +179,7 @@ export default function CallModal({ isOpen, onClose }: CallModalProps) {
                   gap: '6px',
                   padding: '8px 14px',
                   background: 'var(--color-primary)',
-                  color: '#1a1f2e',
+                  color: '#ffffff',
                   borderRadius: '10px',
                   fontWeight: 700,
                   fontSize: '0.85rem',

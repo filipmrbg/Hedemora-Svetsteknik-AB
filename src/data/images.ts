@@ -2,7 +2,6 @@
  * CENTRALIZED IMAGE CONFIGURATION
  *
  * All images used across the template are defined here.
- * To customize for a new company: replace the URLs below.
  */
 
 export interface ImageSlot {
@@ -17,6 +16,10 @@ export interface SiteImages {
     background: ImageSlot;
   };
   services: {
+    industrisvetsning?: ImageSlot;
+    jarnvagssvetsning?: ImageSlot;
+    kvalitetssakring?: ImageSlot;
+    falgrenovering?: ImageSlot;
     nybyggnation?: ImageSlot;
     smahusbyggnation?: ImageSlot;
     renovering?: ImageSlot;
@@ -40,220 +43,174 @@ export interface SiteImages {
     title: string;
     category: string;
   }[];
-  servicePages: {
-    markarbete: {
-      hero: ImageSlot;
-      section1: ImageSlot;
-      section2: ImageSlot;
-    };
-    dranering: {
-      hero: ImageSlot;
-      section1: ImageSlot;
-      section2: ImageSlot;
-    };
-    betong: {
-      hero: ImageSlot;
-      section1: ImageSlot;
-      section2: ImageSlot;
-    };
-  };
 }
 
 const images: SiteImages = {
   logo: {
     url: '/logo.png',
-    alt: 'Dannes Bygg & Entreprenad AB',
+    alt: 'Hedemora Svetsteknik AB Logotyp',
   },
   logoDark: {
     url: '/logo-dark.png',
-    alt: 'Dannes Bygg & Entreprenad AB',
+    alt: 'Hedemora Svetsteknik AB Logotyp',
   },
 
   hero: {
     background: {
       url: '/hero-main.webp',
-      alt: 'Dannes Bygg & Entreprenad AB hantverk och snickeri Mariestad Skaraborg',
+      alt: 'Hedemora Svetsteknik AB industrisvetsning och järnvägssvetsning i Dalarna',
     },
   },
 
   services: {
+    industrisvetsning: {
+      url: '/service-industrisvetsning.webp',
+      alt: 'Kvalificerad industrisvetsning och licenssvetsning i Hedemora',
+    },
+    jarnvagssvetsning: {
+      url: '/service-jarnvagssvetsning.webp',
+      alt: 'Järnvägssvetsning och spårunderhåll',
+    },
+    kvalitetssakring: {
+      url: '/service-kvalitetssakring.webp',
+      alt: 'Kvalitetssäkring och svetsansvar ISO 3834-2 och EN 1090 EXC3 EXC4',
+    },
+    falgrenovering: {
+      url: '/service-falgrenovering.webp',
+      alt: 'Däck- och fälgrenovering samt aluminiumsvetsning',
+    },
+    // Backwards compatibility mappings
     nybyggnation: {
-      url: '/service-smahusbyggnation.webp',
-      alt: 'Nybyggnation, garage och attefallshus i Mariestad och Skaraborg',
+      url: '/service-industrisvetsning.webp',
+      alt: 'Industrisvetsning',
     },
     smahusbyggnation: {
-      url: '/service-smahusbyggnation.webp',
-      alt: 'Småhusbyggnation och attefallshus i Skaraborg',
+      url: '/service-industrisvetsning.webp',
+      alt: 'Industrisvetsning',
     },
     renovering: {
-      url: '/service-renovering.webp',
-      alt: 'Totalrenovering, kök och badrum i Mariestad',
+      url: '/service-jarnvagssvetsning.webp',
+      alt: 'Järnvägssvetsning',
     },
     ombyggnation: {
-      url: '/service-ombyggnation.webp',
-      alt: 'Ombyggnation, tak och tillbyggnad i Skaraborg',
+      url: '/service-kvalitetssakring.webp',
+      alt: 'Kvalitetssäkring',
     },
     totalentreprenad: {
-      url: '/service-totalentreprenad.webp',
-      alt: 'Totalentreprenad och 3D-ritningar med inredare',
+      url: '/service-falgrenovering.webp',
+      alt: 'Fälgrenovering',
     },
   },
 
   gallery: [
     {
       url: '/gallery/gallery-1.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB snickeriarbete och renovering',
+      alt: 'Hedemora Svetsteknik AB licensierad TIG-svetsning rostfritt',
     },
     {
       url: '/gallery/gallery-2.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB hantverk och interiör',
+      alt: 'Hedemora Svetsteknik AB järnvägssvetsning och spårunderhåll',
     },
     {
       url: '/gallery/gallery-3.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB kök och renovering',
+      alt: 'Hedemora Svetsteknik AB stålkonstruktion och industrimontage',
     },
     {
       url: '/gallery/gallery-4.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB träaltan och utemiljö',
+      alt: 'Hedemora Svetsteknik AB fälgrenovering och aluminiumsvetsning',
     },
     {
       url: '/gallery/gallery-5.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB specialsnickeri och detaljer',
+      alt: 'Hedemora Svetsteknik AB kvalitetssäkring och kontrollmätning ISO 3834',
     },
     {
       url: '/gallery/gallery-6.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB färdigställt byggprojekt',
+      alt: 'Hedemora Svetsteknik AB rörgrenrör och tryckkärlssvetsning',
     },
   ],
 
   cta: {
     banner: {
       url: '/hero-main.webp',
-      alt: 'Dannes Bygg & Entreprenad AB projekt',
+      alt: 'Hedemora Svetsteknik AB svetsuppdrag',
     },
     midSection: {
       url: '/hero-main.webp',
-      alt: 'Dannes Bygg arbetsplats Mariestad',
+      alt: 'Hedemora Svetsteknik AB verkstad Hedemora',
     },
   },
 
   about: {
     hero: {
       url: '/about-us.jpg',
-      alt: 'Dannes Bygg & Entreprenad AB grundare och verksamhet',
+      alt: 'Hedemora Svetsteknik AB svetsansvarig och verkstad',
     },
     teamMember: {
       url: '/logo.png',
-      alt: 'Teammedlem Dannes Bygg',
+      alt: 'Teammedlem Hedemora Svetsteknik AB',
     },
   },
 
   whyChooseUs: {
-    url: '/why-choose-us.webp',
-    alt: 'Noggrant hantverk i detalj',
+    url: '/service-kvalitetssakring.webp',
+    alt: 'Certifierad kvalitetssäkring enligt ISO 3834-2 och EN 1090',
   },
 
   ideaToResult: {
-    url: '/idea-to-result.webp',
-    alt: 'Från idé och 3D-ritning till färdigt resultat',
+    url: '/hero-main.webp',
+    alt: 'Från ritning och svetsprocedur till godkänt montage',
   },
 
   portfolio: [
     {
       image: {
         url: '/gallery/gallery-1.jpg',
-        alt: 'Snickeri och renovering i Mariestad',
+        alt: 'Licenssvetsning av rostfria rörsystem',
       },
-      title: 'Skräddarsytt Snickeri & Renovering',
-      category: 'Snickeri',
+      title: 'Licenssvetsning Rörsystem',
+      category: 'Industrisvetsning',
     },
     {
       image: {
         url: '/gallery/gallery-2.jpg',
-        alt: 'Interiördesign och 3D-visualisering',
+        alt: 'Järnvägsunderhåll och spårväxelsvetsning',
       },
-      title: 'Interiör & 3D-Visualisering',
-      category: '3D-Design',
+      title: 'Järnvägsunderhåll & Spårsvetsning',
+      category: 'Järnväg',
     },
     {
       image: {
         url: '/gallery/gallery-3.jpg',
-        alt: 'Kök- och rumsrenovering Skaraborg',
+        alt: 'Bärande stålkonstruktioner och industribalkar',
       },
-      title: 'Köks- & Interiörrenovering',
-      category: 'Renovering',
+      title: 'Bärande Stålkonstruktioner',
+      category: 'Konstruktion',
     },
     {
       image: {
         url: '/gallery/gallery-4.jpg',
-        alt: 'Trädäck och altanbygge Mariestad',
+        alt: 'Fälgrenovering, riktning och aluminiumsvetsning',
       },
-      title: 'Trädäck, Altan & Uterum',
-      category: 'Tillbyggnad',
+      title: 'Fälgrenovering & Riktning',
+      category: 'Specialarbeten',
     },
     {
       image: {
         url: '/gallery/gallery-5.jpg',
-        alt: 'Finsnickeri och detaljarbete',
+        alt: 'Kvalitetskontroll och svetsprocedurer EN 1090',
       },
-      title: 'Finsnickeri & Platsbyggt',
-      category: 'Snickeri',
+      title: 'Kvalitetskontroll ISO 3834-2 & EN 1090',
+      category: 'Kvalitetssäkring',
     },
     {
       image: {
         url: '/gallery/gallery-6.jpg',
-        alt: 'Totalentreprenad Mariestad Skaraborg',
+        alt: 'Tryckkärl och processrörgrenrör',
       },
-      title: 'Totalentreprenad & Ombyggnad',
-      category: 'Totalentreprenad',
+      title: 'Tryckkärl & Rörgrenrör',
+      category: 'Licenssvetsning',
     },
   ],
-
-  servicePages: {
-    markarbete: {
-      hero: {
-        url: '/service-markarbete.webp',
-        alt: 'Markarbete och schaktning',
-      },
-      section1: {
-        url: '/service-markarbete.webp',
-        alt: 'Förberedelse för tomtplanering',
-      },
-      section2: {
-        url: '/hero-main.webp',
-        alt: 'Arbetsplats Stockholm',
-      },
-    },
-    dranering: {
-      hero: {
-        url: '/service-dranering.webp',
-        alt: 'Dränering av husgrund',
-      },
-      section1: {
-        url: '/service-dranering.webp',
-        alt: 'Fuktskydd och dränering',
-      },
-      section2: {
-        url: '/hero-main.webp',
-        alt: 'Dräneringsarbete',
-      },
-    },
-    betong: {
-      hero: {
-        url: '/service-betong.webp',
-        alt: 'Gjutning av betongplatta',
-      },
-      section1: {
-        url: '/service-betong.webp',
-        alt: 'Stenläggning och armering',
-      },
-      section2: {
-        url: '/hero-main.webp',
-        alt: 'Färdig betonggrund',
-      },
-    },
-  },
 };
 
 export default images;
-

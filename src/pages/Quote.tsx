@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ShieldCheck, Clock, Award, Send } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import FAQAccordion from '../components/FAQAccordion';
@@ -13,16 +13,16 @@ const container: React.CSSProperties = {
 
 const faqItems = [
   {
-    question: 'Kostar platsbesöket något?',
-    answer: 'Nej, platsbesök och offert är alltid kostnadsfritt. Vi besöker din fastighet, mäter höjder, kollar förutsättningar och tar fram ett tydligt prisförslag helt utan förbindelser.',
+    question: 'Kostar det något att få en offert?',
+    answer: 'Nej, offertförfrågan och inledande teknisk rådgivning är alltid helt kostnadsfri och utan förbindelser.',
   },
   {
-    question: 'Hur snabbt kan ni påbörja projektet?',
-    answer: 'Det styrs av projektets storlek samt vår nuvarande kapacitet och planering. Mindre jobb kan vi ofta påbörja inom två veckor, medan större projekt planeras in med god framförhållning.',
+    question: 'Hur snabbt kan ni påbörja uppdraget?',
+    answer: 'Mindre verkstadsjobb, fälgreparationer och akuta haverier kan vi ofta ta oss an med kort varsel, medan större montage- och spårprojekt planeras in enligt överenskommen tidplan.',
   },
   {
-    question: 'Fungerar ROT avdrag för era tjänster?',
-    answer: 'Ja, för godkända renoverings och ombyggnadsarbeten på din bostad drar vi av ROT avdraget på 30 % av arbetskostnaden direkt på fakturan.',
+    question: 'Kan ni bistå med upprättande av svetsprocedurer (WPS)?',
+    answer: 'Ja, vi hjälper er med allt från planering och provsvetsning (WPQR) till färdigt godkända svetsprocedurspecifikationer (WPS) enligt ISO 15614 / ISO 15613.',
   },
 ];
 
@@ -42,10 +42,10 @@ const inputStyle: React.CSSProperties = {
   display: 'block',
 };
 
-function focusInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
+const focusInput = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
   e.currentTarget.style.borderColor = 'var(--color-primary)';
-  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(234, 88, 12, 0.15)';
-}
+  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(14, 165, 233, 0.15)';
+};
 function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
   e.currentTarget.style.borderColor = '#e5e7eb';
   e.currentTarget.style.boxShadow = 'none';
@@ -53,8 +53,8 @@ function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | 
 
 export default function Quote() {
   usePageTitle(
-    'Begär offert | Dannes Bygg & Entreprenad AB',
-    'Beskriv ditt projekt och begär en kostnadsfri offert för snickeri, renovering, tillbyggnad, altan eller totalentreprenad med 3D-ritningar i Mariestad och Skaraborg.'
+    'Begär offert | Hedemora Svetsteknik AB',
+    'Beskriv ditt projekt och begär en kostnadsfri offert för industrisvetsning, järnvägssvetsning, kvalitetssäkring ISO 3834-2 & EN 1090 eller fälgrenovering i Hedemora och Dalarna.'
   );
   const [name, setName]       = useState('');
   const [email, setEmail]     = useState('');
@@ -62,21 +62,92 @@ export default function Quote() {
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const attemptPlay = () => {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise.catch(() => {});
+      }
+    };
+
+    attemptPlay();
+
+    const events = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'playing'];
+    events.forEach((event) => video.addEventListener(event, attemptPlay));
+
+    const unlockPlay = () => {
+      if (video && video.paused) {
+        attemptPlay();
+      }
+    };
+
+    window.addEventListener('touchstart', unlockPlay, { passive: true });
+    window.addEventListener('touchend', unlockPlay, { passive: true });
+    window.addEventListener('scroll', unlockPlay, { passive: true });
+    window.addEventListener('click', unlockPlay, { passive: true });
+
+    return () => {
+      events.forEach((event) => video.removeEventListener(event, attemptPlay));
+      window.removeEventListener('touchstart', unlockPlay);
+      window.removeEventListener('touchend', unlockPlay);
+      window.removeEventListener('scroll', unlockPlay);
+      window.removeEventListener('click', unlockPlay);
+    };
+  }, []);
+
   return (
     <main style={{ fontFamily: 'var(--font-family)' }}>
 
       {/* ── SECTION A: HERO ───────────────────────────────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url(/hero-main.webp)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        overflow: 'hidden',
+        background: 'var(--color-dark)',
         paddingTop: '140px',
         paddingBottom: '60px',
         textAlign: 'center',
       }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(15, 23, 42, 0.75)' }} />
-        <div style={{ ...container, position: 'relative', zIndex: 1 }}>
+        {/* Background Video */}
+        <video
+          ref={videoRef}
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260828_204728_7dcfad98-9991-4931-b96c-e803da06ee18.mp4"
+          preload="auto"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+        >
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260828_204728_7dcfad98-9991-4931-b96c-e803da06ee18.mp4" type="video/mp4" />
+        </video>
+
+        {/* Dark overlay for contrast & readability */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.76) 50%, rgba(15, 23, 42, 0.92) 100%)',
+          zIndex: 1,
+        }} />
+
+        <div style={{ ...container, position: 'relative', zIndex: 2 }}>
           <div>
             <ScrollReveal animation="blur-in">
               <h1 style={{
@@ -100,7 +171,7 @@ export default function Quote() {
                 margin: '20px auto 0',
                 lineHeight: 1.65,
               }}>
-                Beskriv ditt projekt nedan så återkommer vi med en specificerad offert och kalkyl inom 24 timmar.
+                Beskriv ert projekt eller era krav nedan så återkommer vi med en specificerad offert och kalkyl inom 24 timmar.
               </p>
             </ScrollReveal>
           </div>
@@ -132,16 +203,16 @@ export default function Quote() {
                   fontSize: '1.4rem',
                   margin: '0 0 24px 0',
                 }}>
-                  Fyll i dina uppgifter
+                  Fyll i era uppgifter
                 </h2>
 
                 <form onSubmit={(e) => e.preventDefault()}>
                   <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-text-dark)' }}>
-                    Namn *
+                    Namn / Företag *
                   </label>
                   <input
                     type="text"
-                    placeholder="Ditt för- och efternamn"
+                    placeholder="Ert namn eller företagsnamn"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     style={inputStyle}
@@ -155,7 +226,7 @@ export default function Quote() {
                   </label>
                   <input
                     type="email"
-                    placeholder="din.epost@doman.se"
+                    placeholder="namn@foretag.se"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     style={inputStyle}
@@ -189,20 +260,19 @@ export default function Quote() {
                     onBlur={blurInput}
                   >
                     <option value="">Välj tjänst...</option>
-                    <option value="nybyggnation">Nybyggnation</option>
-                    <option value="renovering">Renovering</option>
-                    <option value="tillbyggnad">Tillbyggnad</option>
-                    <option value="totalentreprenad">Totalentreprenad</option>
-                    <option value="annat">Annat projekt</option>
+                    <option value="industrisvetsning">Industrisvetsning & Licenssvetsning</option>
+                    <option value="jarnvagssvetsning">Järnvägssvetsning & Spårunderhåll</option>
+                    <option value="kvalitetssakring">Kvalitetssäkring ISO 3834-2 & EN 1090</option>
+                    <option value="falgrenovering">Däck- & Fälgrenovering</option>
+                    <option value="annat">Annat uppdrag / Konsultation</option>
                   </select>
-
 
                   <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', fontWeight: 600, color: 'var(--color-text-dark)' }}>
                     Projektbeskrivning *
                   </label>
                   <textarea
                     rows={5}
-                    placeholder="Beskriv ditt projekt så detaljerat du kan (t.ex. yta i kvm, adress, önskad starttid)..."
+                    placeholder="Beskriv ert projekt eller behov så detaljerat du kan (t.ex. material, dimensioner, standardkrav eller tidplan)..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     style={{ ...inputStyle, resize: 'vertical', marginBottom: '24px' }}
@@ -252,7 +322,7 @@ export default function Quote() {
                     </h3>
                   </div>
                   <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                    Vi går igenom dina uppgifter direkt och skickar en tydlig kalkyl utan dolda avgifter.
+                    Vi går igenom era specifikationer direkt och återkommer med en tydlig kalkyl och tidsplan.
                   </p>
                 </div>
 
@@ -265,11 +335,11 @@ export default function Quote() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
                     <ShieldCheck size={24} color="var(--color-primary)" />
                     <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--color-text-dark)' }}>
-                      ROT avdrag på fakturan
+                      ISO 3834-2 & EN 1090
                     </h3>
                   </div>
                   <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                    Vi drar av ROT avdraget direkt på din faktura när arbetet är berättigat till detta.
+                    Dokumenterad kompetens för de högsta kraven inom bärande stål och tryckkärl.
                   </p>
                 </div>
 
@@ -286,7 +356,7 @@ export default function Quote() {
                     </h3>
                   </div>
                   <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                    Innehar F-skattsedel, ansvarsförsäkring och lämnar skriftliga garantier på allt utfört arbete.
+                    Innehar F-skatt, full ansvarsförsäkring och lämnar skriftliga garantier och kontrollintyg.
                   </p>
                 </div>
               </div>

@@ -1,15 +1,20 @@
 {
-  "name": "Dannes Bygg & Entreprenad AB",
-  "short_name": "Dannes Bygg",
-  "description": "Utför allt inom snickeri & renoveringsprojekt i Mariestad och Skaraborg. 3D-ritningar med inredare.",
+  "name": "Hedemora Svetsteknik AB",
+  "short_name": "Hedemora Svetsteknik",
+  "description": "Industrisvetsning, järnvägssvetsning, kvalitetssäkring ISO 3834-2 / EN 1090 och fälgrenovering i Hedemora.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#0f172a",
   "theme_color": "#ea580c",
   "icons": [
     {
-      "src": "/logo.png",
-      "sizes": "1024x1024",
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ]

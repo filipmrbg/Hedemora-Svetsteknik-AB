@@ -13,20 +13,20 @@ const container: React.CSSProperties = {
 
 const faqItems = [
   {
-    question: 'Arbetar ni med ROT-avdrag?',
-    answer: 'Ja! Som privatperson får du 30 % avdrag på arbetskostnaden direkt på fakturan upp till 50 000 kr per person och år. Vi sköter all administration mot Skatteverket.',
+    question: 'Hur snabbt kan vi få en offert på vårt svetsuppdrag?',
+    answer: 'Vi återkopplar vanligtvis inom 24 timmar och lämnar en tydlig, specificerad offert baserat på ert ritningsunderlag eller platsbesök.',
   },
   {
-    question: 'Hur lång tid tar det att få ett prisförslag?',
-    answer: 'Vi återkopplar vanligtvis inom 24 timmar och lämnar en tydlig, specificerad offert inom 1–3 arbetsdagar efter genomgång eller platsbesök.',
+    question: 'Utför ni svetsarbeten och reparationer på plats?',
+    answer: 'Ja, utöver tillverkning i vår verkstad i Hedemora utför vi mobila svetsuppdrag och akuta reparationer på plats hos industrikunder och spåranläggningar.',
   },
   {
-    question: 'Vilka områden i Skaraborg är ert huvudsakliga upptagningsområde?',
-    answer: 'Vi har vår bas i Mariestad och utför uppdrag i Mariestad, Skövde, Töreboda, Götene, Lidköping, Tibro, Hova och hela Skaraborgsområdet.',
+    question: 'Vilka områden är ert huvudsakliga upptagningsområde?',
+    answer: 'Vi har vår bas i Hedemora och utför uppdrag i Hedemora, Avesta, Säter, Borlänge, Falun, Dalarna och hela Bergslagsregionen.',
   },
   {
-    question: 'Kan jag boka ett kostnadsfritt platsbesök?',
-    answer: 'Självklart! Kontakta oss via formuläret eller ring Daniel på 076-826 72 71 så bokar vi in en tid som passar dig.',
+    question: 'Kan ni gå in som extern svetsansvarig (IWS)?',
+    answer: 'Ja, vi erbjuder konsulttjänster och kan agera extern svetsansvarig samt hjälpa er med svetsprocedurer (WPS/WPQR) och kvalitetssäkring enligt ISO 3834-2 och EN 1090.',
   },
 ];
 
@@ -57,8 +57,8 @@ function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) 
 
 export default function Contact() {
   usePageTitle(
-    'Kontakta Dannes Bygg & Entreprenad AB | Mariestad & Skaraborg',
-    'Kontakta Daniel Larsson på Dannes Bygg & Entreprenad AB i Mariestad. Vi utför allt inom snickeri, renovering, tillbyggnad och totalentreprenad med 3D-ritningar i Skaraborg. Ring 076-826 72 71.'
+    'Kontakta Hedemora Svetsteknik AB | Hedemora & Dalarna',
+    'Kontakta Anton på Hedemora Svetsteknik AB. Vi erbjuder industrisvetsning, järnvägssvetsning, kvalitetssäkring ISO 3834-2 & EN 1090 samt fälgrenovering i Dalarna. Ring 0225-391 80.'
   );
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -71,14 +71,14 @@ export default function Contact() {
       {/* ── SECTION A: HERO ───────────────────────────────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url(https://cdn.midjourney.com/6e079fd3-e098-4621-94e1-2dca52b0df2a/0_0.png)',
+        backgroundImage: 'url(/hero-main.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center 40%',
         paddingTop: '150px',
         paddingBottom: '70px',
         textAlign: 'center',
       }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.72) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.78) 100%)' }} />
         <div style={{ ...container, position: 'relative', zIndex: 1 }}>
           <div>
             <ScrollReveal animation="blur-in">
@@ -95,7 +95,7 @@ export default function Contact() {
             </ScrollReveal>
             <ScrollReveal animation="fade-up" delay={150}>
               <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.08rem', margin: 0, maxWidth: '600px', marginInline: 'auto', lineHeight: 1.6 }}>
-                Vi återkopplar vanligtvis inom 24 timmar. Kostnadsfritt platsbesök & 3D-konsultation ingår alltid.
+                Vi återkopplar vanligtvis inom 24 timmar med teknisk rådgivning och prisförslag för era projekt.
               </p>
             </ScrollReveal>
           </div>
@@ -124,7 +124,7 @@ export default function Contact() {
                 Så når du oss
               </h2>
               <p style={{ color: 'var(--color-gray-600)', fontSize: '1rem', lineHeight: 1.8, margin: 0 }}>
-                Du kan nå oss via formuläret, telefon eller e-post. Oavsett om det gäller snickeri, kök, badrum, attefallshus, tillbyggnad eller 3D-ritningar med inredare hjälper vi dig gärna.
+                Du kan nå oss via formuläret, telefon eller e-post. Oavsett om det gäller licenssvetsning, järnvägsunderhåll, fälgrenovering eller rådgivning inom ISO 3834-2 och EN 1090 hjälper vi dig gärna.
               </p>
 
               <div style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -147,12 +147,12 @@ export default function Contact() {
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                       <a
-                        href="tel:0768267271"
+                        href="tel:022539180"
                         style={{ color: 'var(--color-gray-600)', fontSize: '0.95rem', textDecoration: 'none', lineHeight: 1.5, transition: 'color 0.2s ease' }}
                         onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-primary)')}
                         onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-gray-600)')}
                       >
-                        076-826 72 71
+                        0225-391 80
                       </a>
                     </div>
                   </div>
@@ -173,10 +173,10 @@ export default function Contact() {
                   </div>
                   <div>
                     <p style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '0.9rem', color: 'var(--color-text-dark)' }}>
-                      Plats & Område
+                      Verkstad & Verksamhetsområde
                     </p>
                     <p style={{ margin: 0, color: 'var(--color-gray-600)', fontSize: '0.95rem', lineHeight: 1.5 }}>
-                      Bas i Mariestad • Skövde, Töreboda, Götene, Lidköping & hela Skaraborg
+                      Bas i Hedemora • Uppdrag i Avesta, Säter, Borlänge, Falun & hela Dalarna / Bergslagen
                     </p>
                   </div>
                 </div>
@@ -199,18 +199,17 @@ export default function Contact() {
                       E-post
                     </p>
                     <a
-                      href="mailto:dlarsson1991@gmail.com"
+                      href="mailto:anton@hedemorasvetsteknik.se"
                       style={{ color: 'var(--color-gray-600)', fontSize: '0.95rem', textDecoration: 'none', lineHeight: 1.5, transition: 'color 0.2s ease' }}
                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-primary)')}
                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-gray-600)')}
                     >
-                      dlarsson1991@gmail.com
+                      anton@hedemorasvetsteknik.se
                     </a>
                   </div>
                 </div>
               </div>
             </ScrollReveal>
-
 
             {/* Right: form */}
             <ScrollReveal animation="fade-left" duration={0.8} delay={100}>
@@ -221,7 +220,7 @@ export default function Contact() {
                 margin: '0 0 24px 0',
                 lineHeight: 1.2,
               }}>
-                Skicka oss ett meddelande
+                Skicka ett meddelande
               </h2>
               <div style={{
                 background: 'var(--color-white)',
@@ -260,7 +259,7 @@ export default function Contact() {
                     onBlur={blurInput}
                   />
                   <textarea
-                    placeholder="Beskriv ditt ärende *"
+                    placeholder="Beskriv ert ärende eller projekt *"
                     value={message}
                     onChange={e => setMessage(e.target.value)}
                     style={{ ...inputStyle, minHeight: '140px', resize: 'vertical', marginBottom: '24px' } as React.CSSProperties}
@@ -312,7 +311,7 @@ export default function Contact() {
             dark={true}
             items={faqItems}
             title="Vanliga frågor"
-            subtitle="Svar på det vi ofta får höra. Hittar du inte svaret är du alltid välkommen att ringa oss!"
+            subtitle="Svar på vanliga frågor om våra svetstjänster och rådgivning."
             buttonText="Skicka meddelande"
             buttonLink="/kontakt"
           />

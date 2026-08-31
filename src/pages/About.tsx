@@ -1,3 +1,4 @@
+import { useRef, useEffect } from 'react';
 import ScrollReveal from '../components/ScrollReveal';
 import Button from '../components/Button';
 import CTABanner from '../components/CTABanner';
@@ -12,45 +13,117 @@ const container: React.CSSProperties = {
 
 const teamMembers = [
   {
-    role: 'Ägare & Grundare / Finsnickare',
-    name: 'Daniel Larsson',
-    initials: 'D',
-    description: 'Driver Dannes Bygg & Entreprenad AB med passion för gediget snickeri, noggranna renoveringar och kundanpassade 3D-lösningar.',
+    role: 'Ägare & Grundare / Svetsansvarig (IWS)',
+    name: 'Anton',
+    initials: 'A',
+    description: 'Driver Hedemora Svetsteknik AB med spetskompetens inom licenssvetsning, järnvägssvetsning och kvalitetssäkring enligt ISO 3834-2 & EN 1090.',
   },
   {
-    role: 'Yrkeshantverkare & Snickare',
-    name: 'Jonas K.',
-    initials: 'J',
-    description: 'Mångårig erfarenhet inom stomresning, köksmontering, altanbyggnationer och interiöra snickerier.',
-  },
-  {
-    role: 'Yrkeshantverkare & Plattsättare / Montör',
-    name: 'Marcus E.',
+    role: 'Certifierad Licenssvetsare & Montör',
+    name: 'Mikael S.',
     initials: 'M',
-    description: 'Specialist på våtrum, badrumsrenoveringar, golvläggning och teknisk montering med högsta finish.',
+    description: 'Mångårig erfarenhet inom TIG- och rörsvetsning i rostfritt stål, tryckkärl samt industrimontage och reparationssvetsning.',
+  },
+  {
+    role: 'Järnvägs- & Spårsvetsare',
+    name: 'Erik B.',
+    initials: 'E',
+    description: 'Specialist på spårväxelsvetsning, påläggssvetsning av rälskomponenter och bantekniska underhållsarbeten.',
   },
 ];
 
 export default function About() {
   usePageTitle(
-    'Om Dannes Bygg & Entreprenad AB | Snickeri & Renovering i Mariestad',
-    'Läs om Dannes Bygg & Entreprenad AB. Daniel Larsson utför allt inom snickeri, renovering, tillbyggnad, totalentreprenad och 3D-ritningar med inredare i Mariestad och Skaraborg.'
+    'Om Hedemora Svetsteknik AB | Industrisvetsning & Järnväg i Dalarna',
+    'Läs om Hedemora Svetsteknik AB. Anton och teamet erbjuder licensierad industrisvetsning, järnvägssvetsning och kvalitetssäkring enligt ISO 3834-2 & EN 1090.'
   );
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const attemptPlay = () => {
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      const promise = video.play();
+      if (promise !== undefined) {
+        promise.catch(() => {});
+      }
+    };
+
+    attemptPlay();
+
+    const events = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'playing'];
+    events.forEach((event) => video.addEventListener(event, attemptPlay));
+
+    const unlockPlay = () => {
+      if (video && video.paused) {
+        attemptPlay();
+      }
+    };
+
+    window.addEventListener('touchstart', unlockPlay, { passive: true });
+    window.addEventListener('touchend', unlockPlay, { passive: true });
+    window.addEventListener('scroll', unlockPlay, { passive: true });
+    window.addEventListener('click', unlockPlay, { passive: true });
+
+    return () => {
+      events.forEach((event) => video.removeEventListener(event, attemptPlay));
+      window.removeEventListener('touchstart', unlockPlay);
+      window.removeEventListener('touchend', unlockPlay);
+      window.removeEventListener('scroll', unlockPlay);
+      window.removeEventListener('click', unlockPlay);
+    };
+  }, []);
+
   return (
     <main style={{ fontFamily: 'var(--font-family)' }}>
 
       {/* ── SECTION A: HERO HEADER ────────────────────────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url(https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260821_183454_7eefa775-dd9b-4589-a201-64ab1b467991.png)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center 40%',
+        overflow: 'hidden',
+        background: 'var(--color-dark)',
         paddingTop: '150px',
         paddingBottom: '70px',
         textAlign: 'center',
       }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.72) 100%)' }} />
-        <div style={{ ...container, position: 'relative', zIndex: 1 }}>
+        {/* Background Video */}
+        <video
+          ref={videoRef}
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260828_204728_7dcfad98-9991-4931-b96c-e803da06ee18.mp4"
+          preload="auto"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+        >
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3G5LlmMYORSdAk8SxzXrK2S0Is5/hf_20260828_204728_7dcfad98-9991-4931-b96c-e803da06ee18.mp4" type="video/mp4" />
+        </video>
+
+        {/* Dark overlay for contrast & readability */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.76) 50%, rgba(15, 23, 42, 0.92) 100%)',
+          zIndex: 1,
+        }} />
+
+        <div style={{ ...container, position: 'relative', zIndex: 2 }}>
           <div>
             <ScrollReveal animation="blur-in">
               <h1 style={{
@@ -61,12 +134,12 @@ export default function About() {
                 lineHeight: 1.15,
                 letterSpacing: '-0.02em',
               }}>
-                Om Dannes Bygg & Entreprenad AB
+                Om Hedemora Svetsteknik AB
               </h1>
             </ScrollReveal>
             <ScrollReveal animation="fade-up" delay={150}>
               <p style={{ color: 'rgba(255,255,255,0.9)', fontSize: '1.08rem', margin: '0 auto', maxWidth: '640px', lineHeight: 1.6 }}>
-                Utför allt inom snickeri & renoveringsprojekt – från idé och 3D-ritningar med inredare till färdigt mästerverk i Mariestad och Skaraborg.
+                Kvalificerade svetstjänster, certifierat järnvägsunderhåll och kvalitetssäkring enligt ISO 3834-2 & EN 1090 med bas i Hedemora.
               </p>
             </ScrollReveal>
           </div>
@@ -78,12 +151,12 @@ export default function About() {
         <div style={{ ...container, maxWidth: '960px' }}>
           <div className="about-content-grid" style={{
             display: 'grid',
-            gridTemplateColumns: '260px 1fr',
+            gridTemplateColumns: '280px 1fr',
             gap: '48px',
             alignItems: 'start',
           }}>
 
-            {/* Left: Transparent Company Logo / Image */}
+            {/* Left: Company Image */}
             <ScrollReveal animation="scale-in" easing="spring">
               <div style={{
                 position: 'sticky',
@@ -92,13 +165,13 @@ export default function About() {
                 justifyContent: 'center',
               }}>
                 <img
-                  src={images.about.hero.url || images.logoDark?.url || '/logo-dark.png'}
-                  alt="Dannes Bygg & Entreprenad AB"
+                  src={images.about.hero.url || '/about-us.jpg'}
+                  alt="Hedemora Svetsteknik AB"
                   loading="eager"
                   decoding="async"
                   style={{
                     width: '100%',
-                    maxWidth: '260px',
+                    maxWidth: '280px',
                     height: 'auto',
                     objectFit: 'cover',
                     borderRadius: '20px',
@@ -122,7 +195,7 @@ export default function About() {
                   letterSpacing: '-0.03em',
                   margin: '0 0 20px 0',
                 }}>
-                  Professionellt hantverk med passion, precision och 3D-projektering
+                  Hög teknisk kompetens, certifierad kvalitet och yrkesstolthet
                 </h2>
               </ScrollReveal>
               <ScrollReveal animation="fade-up" delay={100}>
@@ -134,11 +207,11 @@ export default function About() {
                     margin: '0 0 20px 0',
                     fontWeight: 500,
                   }}>
-                    Dannes Bygg & Entreprenad AB drivs av Daniel Larsson och erbjuder ett komplett utbud av tjänster inom snickeri, renovering, tillbyggnad och totalentreprenad. Med bas i Mariestad verkar vi över hela Skaraborg för både privatpersoner och företag.
+                    Hedemora Svetsteknik AB drivs av Anton och erbjuder ett komplett utbud av tjänster inom kvalificerad industrisvetsning, certifierad järnvägssvetsning samt konsultation inom kvalitetssäkringssystem. Med utgångspunkt i Hedemora hjälper vi företag över hela Dalarna och Mellansverige.
                   </p>
                   
                   <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-text-dark)', margin: '28px 0 12px 0' }}>
-                    Se ditt resultat innan bygget startar – 3D-ritningar med inredare
+                    Kvalitetssäkring enligt ISO 3834-2 & EN 1090 EXC3/EXC4
                   </h3>
                   <p style={{
                     color: 'var(--color-gray-600)',
@@ -146,7 +219,7 @@ export default function About() {
                     lineHeight: 1.8,
                     margin: '0 0 16px 0',
                   }}>
-                    Det som skiljer oss från traditionella byggfirmor är vårt nära samarbete med professionella inredare och fotorealistisk 3D-visualisering. Innan vi sätter igång ritar vi upp hela köket, badrummet eller utbyggnaden i detalj – så att du i lugn och ro kan justera materialval, belysning och funktioner.
+                    I krävande industrier och järnvägsprojekt är dokumentation, spårbarhet och standardefterlevnad helt avgörande. Vi hjälper tillverkande företag att upprätta svetsprocedurer (WPS), genomföra procedurkvalificeringar (WPQR) samt införa och upprätthålla ledningssystem enligt SS-EN ISO 3834-2 och SS-EN 1090-2 för de högsta utförandeklasserna (EXC3 och EXC4).
                   </p>
                   <p style={{
                     color: 'var(--color-gray-600)',
@@ -154,7 +227,7 @@ export default function About() {
                     lineHeight: 1.8,
                     margin: '0 0 24px 0',
                   }}>
-                    När du anlitar Dannes Bygg & Entreprenad AB får du en trygg kontaktperson genom hela resan. Vi sätter stor ära i att hålla utlovade tider, lämna snyggt och städat efter oss samt leverera resultat som håller i generationer.
+                    Vi utför även däck- och fälgrenovering med avancerad TIG-svetsning och riktning av aluminiumfälgar samt reparationer av entreprenadredskap och slitstål. Hos oss möts du alltid av personligt engagemang, snabb återkoppling och högsta precision.
                   </p>
 
                   {/* Founder Quote Card */}
@@ -173,7 +246,7 @@ export default function About() {
                       lineHeight: 1.7,
                       margin: '0 0 10px 0',
                     }}>
-                      "Vi utför allt inom snickeri & renoveringsprojekt med största yrkesstolthet. Med personlig service, fasta priser och 3D-ritningar ser vi till att dina visioner blir verklighet precis som du önskat."
+                      "Vårt mål är att alltid leverera svetsarbeten och kvalitetsstöd av yppersta klass. Genom certifierade metoder och djup teknisk förståelse skapar vi trygghet och långsiktigt värde för våra uppdragsgivare."
                     </p>
                     <span style={{
                       color: 'var(--color-primary)',
@@ -181,12 +254,12 @@ export default function About() {
                       fontSize: '0.9rem',
                       display: 'block',
                     }}>
-                      Daniel Larsson, Grundare & Ägare för Dannes Bygg & Entreprenad AB
+                      Anton, Grundare & Svetsansvarig för Hedemora Svetsteknik AB
                     </span>
                   </div>
 
                   <Button variant="primary" size="lg" href="/kontakt">
-                    Kontakta Daniel för rådgivning
+                    Kontakta Anton för rådgivning
                   </Button>
                 </div>
               </ScrollReveal>
@@ -219,7 +292,7 @@ export default function About() {
                 maxWidth: '580px',
                 margin: '0 auto',
               }}>
-                Erfarna och engagerade hantverkare som levererar kvalitet och noggrannhet i Mariestad och Skaraborg.
+                Certifierade yrkessvetsare och tekniker med passion för metallbearbetning och kvalitetssäkring i Hedemora och Dalarna.
               </p>
             </ScrollReveal>
           </div>
@@ -327,4 +400,3 @@ export default function About() {
     </main>
   );
 }
-

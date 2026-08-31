@@ -14,16 +14,15 @@ const container: React.CSSProperties = {
 
 export default function ServicesOverview() {
   usePageTitle(
-    'Våra Tjänster | Dannes Bygg & Entreprenad AB Mariestad',
-    'Utforska våra tjänster: Snickeri, renovering, tillbyggnad, altaner och totalentreprenad med 3D-ritningar i Mariestad och Skaraborg.'
+    'Våra Tjänster | Hedemora Svetsteknik AB',
+    'Utforska våra svetstjänster: Industrisvetsning, järnvägssvetsning, kvalitetssäkring ISO 3834-2 & EN 1090 samt fälgrenovering i Hedemora och Dalarna.'
   );
 
   const { hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
-      let id = hash.replace('#', '');
-      if (id === 'ombyggnation') id = 'tillbyggnad';
+      const id = hash.replace('#', '');
       const element = document.getElementById(id);
       if (element) {
         setTimeout(() => {
@@ -53,14 +52,14 @@ export default function ServicesOverview() {
       {/* ── HERO HEADER ──────────── */}
       <section style={{
         position: 'relative',
-        backgroundImage: 'url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3G5LlmMYORSdAk8SxzXrK2S0Is5%2Fhf_20260821_184821_7f998fbb-7324-4488-8afb-075158c654a2.png&w=1920&q=85")',
+        backgroundImage: 'url(/hero-main.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center 45%',
         paddingTop: '140px',
         paddingBottom: '46px',
         textAlign: 'center',
       }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.72) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.78) 100%)' }} />
 
         <div style={{ ...container, position: 'relative', zIndex: 1 }}>
           <ScrollReveal animation="blur-in">
@@ -83,12 +82,11 @@ export default function ServicesOverview() {
               margin: '0 auto',
               lineHeight: 1.65,
             }}>
-              Dannes Bygg & Entreprenad AB erbjuder gedigna hantverkstjänster, snickeri och 3D-ritningar med inredare i Mariestad och Skaraborg.
+              Hedemora Svetsteknik AB erbjuder kvalificerade svetstjänster, järnvägsunderhåll och kvalitetssäkring enligt ISO 3834-2 och EN 1090 i Hedemora och Dalarna.
             </p>
           </ScrollReveal>
         </div>
       </section>
-
 
       {/* ── STICKY ANCHOR TAB BAR ──────────────────────────── */}
       <div style={{

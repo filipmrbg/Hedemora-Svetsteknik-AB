@@ -1,17 +1,16 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Mail, Phone, MapPin } from 'lucide-react';
 import images from '../data/images';
 
 const serviceLinks = [
-  { label: 'Nybyggnation', href: '/tjanster#nybyggnation' },
-  { label: 'Renovering', href: '/tjanster#renovering' },
-  { label: 'Tillbyggnad', href: '/tjanster#tillbyggnad' },
-  { label: 'Totalentreprenad', href: '/tjanster#totalentreprenad' },
+  { label: 'Industrisvetsning', href: '/tjanster#industrisvetsning' },
+  { label: 'Järnvägssvetsning', href: '/tjanster#jarnvagssvetsning' },
+  { label: 'Kvalitetssäkring & Svetsansvar', href: '/tjanster#kvalitetssakring' },
+  { label: 'Däck- & Fälgrenovering', href: '/tjanster#falgrenovering' },
 ];
 
 const socialIcons = [
-  { Icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/dannesbygg/' },
-  { Icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/p/DannesBygg-61573343107638/' },
+  { Icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/hedemorasvetsteknik' },
 ];
 
 export default function Footer() {
@@ -33,7 +32,7 @@ export default function Footer() {
       <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '80px clamp(20px, 5vw, 40px) 0' }}>
         <div className="footer-grid" style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr 1fr',
+          gridTemplateColumns: '1.2fr 1fr 1fr',
           gap: '40px',
         }}>
           <div>
@@ -46,18 +45,17 @@ export default function Footer() {
                     src={images.logoDark?.url || '/logo-dark.png'}
                     alt={images.logoDark?.alt || images.logo.alt}
                     style={{
-                      height: '75px',
+                      height: '65px',
                       width: 'auto',
                       display: 'block',
                       objectFit: 'contain',
-                      borderRadius: '8px',
                     }}
                   />
                 </div>
               </Link>
             </div>
             <p style={{ color: 'var(--color-gray-600)', fontSize: '0.9rem', lineHeight: 1.7, margin: '0 0 20px 0' }}>
-              Dannes Bygg & Entreprenad AB drivs av Daniel Larsson. Vi utför allt inom snickeri, renovering, tillbyggnad och totalentreprenad med 3D-ritningar tillsammans med inredare i Mariestad och Skaraborg.
+              Hedemora Svetsteknik AB erbjuder kvalificerade svetstjänster för industri och järnväg, konsultation inom kvalitetssäkring ISO 3834-2 och EN 1090 samt professionell däck- och fälgrenovering med bas i Hedemora.
             </p>
             <div style={{ display: 'flex', gap: '12px' }}>
               {socialIcons.map(({ Icon, label, href }) => (
@@ -97,7 +95,7 @@ export default function Footer() {
           {/* Column 2: Navigera */}
           <div>
             <h3 style={{ fontWeight: 700, color: 'var(--color-text-dark)', fontSize: '1rem', margin: '0 0 20px 0' }}>
-              Tjänster
+              Tjänsteområden
             </h3>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {serviceLinks.map(link => (
@@ -130,23 +128,23 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.95rem' }}>
 
               <a
-                href="mailto:dlarsson1991@gmail.com"
+                href="mailto:anton@hedemorasvetsteknik.se"
                 className="footer-contact-item"
               >
                 <div className="footer-contact-icon">
                   <Mail size={16} strokeWidth={2} />
                 </div>
-                <span>dlarsson1991@gmail.com</span>
+                <span>anton@hedemorasvetsteknik.se</span>
               </a>
 
               <a
-                href="tel:0768267271"
+                href="tel:022539180"
                 className="footer-contact-item"
               >
                 <div className="footer-contact-icon">
                   <Phone size={16} strokeWidth={2} />
                 </div>
-                <span>076-826 72 71</span>
+                <span>0225-391 80</span>
               </a>
 
               <div
@@ -155,7 +153,7 @@ export default function Footer() {
                 <div className="footer-contact-icon">
                   <MapPin size={16} strokeWidth={2} />
                 </div>
-                <span>Mariestad • Skaraborg • Västra Götaland</span>
+                <span>Hedemora • Dalarna • Bergslagen</span>
               </div>
             </div>
           </div>
@@ -177,7 +175,9 @@ export default function Footer() {
           }}
         >
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', color: 'var(--color-gray-600)', fontSize: '0.875rem', flexWrap: 'wrap' }}>
-            <span>© 2026 - Dannes Bygg & Entreprenad AB</span>
+            <span>© 2026 - Hedemora Svetsteknik AB</span>
+            <span>•</span>
+            <span>Org.nr: 559593-2277</span>
           </div>
         </div>
       </div>
@@ -201,7 +201,7 @@ export default function Footer() {
           color: var(--color-primary);
           display: flex;
           align-items: center;
-          justifyContent: center;
+          justify-content: center;
           flex-shrink: 0;
         }
         .footer-contact-static {
@@ -226,4 +226,3 @@ export default function Footer() {
     </footer>
   );
 }
-
